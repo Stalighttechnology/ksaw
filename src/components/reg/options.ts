@@ -70,6 +70,7 @@ export const COLLEGES = [
   "Sri H.D. Devegowda Government First Grade College Paduvalahippe Village",
   "Jain College of Engineering, T S Nagar, Hunchanhatti Cross, Machhe, Belagavi 590014",
   "Govt First grade womens college putturu, Dakshin Kannada",
+  "Genius Computer Institute, Maruti Galli Belgaum-590001",
 ];
 
 export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
@@ -978,6 +979,21 @@ export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
     "Govt First Grade College Puttur",
     "Government First Grade College Puttur",
   ],
+  "Genius Computer Institute, Maruti Galli Belgaum-590001": [
+    "Genius Computer Institute, Maruti Galli Belgaum-590001",
+    "Genius Computer Institute Maruti Galli Belgaum-590001",
+    "Genius Computer Institute, Maruti Galli, Belgaum-590001",
+    "Genius Computer Institute, Maruti Galli, Belgaum 590001",
+    "Genius Computer Institute, Maruti Galli, Belagavi-590001",
+    "Genius Computer Institute, Maruti Galli, Belagavi 590001",
+    "Genius Computer Institute Maruti Galli Belgaum",
+    "Genius Computer Institute Maruti Galli Belagavi",
+    "Genius Computer Institute, Belgaum",
+    "Genius Computer Institute, Belagavi",
+    "Genius Computer Institute Belgaum",
+    "Genius Computer Institute Belagavi",
+    "Genius Computer Institute",
+  ],
 };
 
 const normCollegeNameCache = new Map<string, string>();
@@ -1084,6 +1100,12 @@ export function normalizeCollegeName(rawName?: string | null): string {
     (upper.includes("WOMEN") || upper.includes("WOMENS") || upper.includes("GFGC") || upper.includes("FIRSTGRADE") || upper.includes("GOVT") || upper.includes("DAKSHIN"))
   ) {
     return "Govt First grade womens college putturu, Dakshin Kannada";
+  }
+  if (
+    upper.includes("GENIUS") &&
+    (upper.includes("COMPUTER") || upper.includes("MARUTI") || upper.includes("BELGAUM") || upper.includes("BELAGAVI"))
+  ) {
+    return "Genius Computer Institute, Maruti Galli Belgaum-590001";
   }
   const result = (upper.includes("ANGADI") || upper.includes("AITM")) ? "Angadi Institute of Technology Belagavi" : trimmed;
   normCollegeNameCache.set(trimmed, result);
