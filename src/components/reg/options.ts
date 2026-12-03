@@ -71,6 +71,7 @@ export const COLLEGES = [
   "Jain College of Engineering, T S Nagar, Hunchanhatti Cross, Machhe, Belagavi 590014",
   "Govt First grade womens college putturu, Dakshin Kannada",
   "Genius Computer Institute, Maruti Galli Belgaum-590001",
+  "Kalpavruksh PU College Kakati, Maragayi Galli Kakati - 591113",
 ];
 
 export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
@@ -994,6 +995,16 @@ export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
     "Genius Computer Institute Belagavi",
     "Genius Computer Institute",
   ],
+  "Kalpavruksh PU College Kakati, Maragayi Galli Kakati - 591113": [
+    "Kalpavruksh PU College Kakati, Maragayi Galli Kakati - 591113",
+    "Kalpavruksh PU College Kakati Maragayi Galli Kakati 591113",
+    "Kalpavruksh PU College Kakati, Maragayi Galli, Kakati - 591113",
+    "Kalpavruksh PU College Kakati, Maragayi Galli, Kakati-591113",
+    "kalpavruksh pu college kakati maragayi galli kakati pin code-591113",
+    "Kalpavruksh PU College, Kakati",
+    "Kalpavruksh PU College Kakati",
+    "Kalpavruksh PU College",
+  ],
 };
 
 const normCollegeNameCache = new Map<string, string>();
@@ -1106,6 +1117,12 @@ export function normalizeCollegeName(rawName?: string | null): string {
     (upper.includes("COMPUTER") || upper.includes("MARUTI") || upper.includes("BELGAUM") || upper.includes("BELAGAVI"))
   ) {
     return "Genius Computer Institute, Maruti Galli Belgaum-590001";
+  }
+  if (
+    upper.includes("KALPAVRUKSH") &&
+    (upper.includes("KAKATI") || upper.includes("MARAGAYI") || upper.includes("591113") || upper.includes("PU"))
+  ) {
+    return "Kalpavruksh PU College Kakati, Maragayi Galli Kakati - 591113";
   }
   const result = (upper.includes("ANGADI") || upper.includes("AITM")) ? "Angadi Institute of Technology Belagavi" : trimmed;
   normCollegeNameCache.set(trimmed, result);
