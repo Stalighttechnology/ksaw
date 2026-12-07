@@ -9894,7 +9894,7 @@ export const BUILTIN_BATCH_104: BatchItem = {
   id: "KSAWU/MDY/CPG/0926-56",
   name: "KSAWU/MDY/CPG/0926-56",
   sheetName: "0926-56",
-  totalCount: 30,
+  totalCount: 32,
   applicantIds: [
       "653ef0ec-1c30-4bfc-b8b2-f8d0b7b10fc2",
       "e78897aa-1378-43bd-b318-7900e98028ff",
@@ -9925,7 +9925,9 @@ export const BUILTIN_BATCH_104: BatchItem = {
       "815e7693-f490-4f8f-95e2-4a1bfe87046d",
       "ca6209d2-871f-48ae-b18a-9a7ea045162f",
       "5780f097-89d3-4efc-949b-357eeaa7b5ae",
-      "feb5ccac-4143-45f4-acc7-cc7e8edc2d2b"
+      "feb5ccac-4143-45f4-acc7-cc7e8edc2d2b",
+      "826457b7-f570-4d80-8ad0-9cc32785e2fc",
+      "f4ddecce-61ec-4075-8e88-1d418ee9ddf3"
   ],
   safNumbers: [
       "SAF1481090",
@@ -9969,7 +9971,9 @@ export const BUILTIN_BATCH_104: BatchItem = {
       "SAF1481360",
       "SAF1481367",
       "SAF1481371",
-      "SAF1482070"
+      "SAF1482070",
+      "SAF1481791",
+      "SAF1481722"
   ],
   referenceNumbers: [
       "KSAW 2250",
@@ -10001,7 +10005,9 @@ export const BUILTIN_BATCH_104: BatchItem = {
       "KSAW 2349",
       "KSAW 2353",
       "KSAW 2355",
-      "KSAW 2357"
+      "KSAW 2357",
+      "KSAW 2636",
+      "KSAW 2678"
   ],
   aadhaarNumbers: [
       "220989089173",
@@ -10033,7 +10039,9 @@ export const BUILTIN_BATCH_104: BatchItem = {
       "340583727832",
       "809570517843",
       "588817069940",
-      "800441050477"
+      "800441050477",
+      "218253490290",
+      "978119536551"
   ]
 };
 
@@ -10176,7 +10184,7 @@ export const BUILTIN_BATCH_106: BatchItem = {
   id: "KSAWU/MDY/CPG/0926-75",
   name: "KSAWU/MDY/CPG/0926-75",
   sheetName: "0926-75",
-  totalCount: 24,
+  totalCount: 22,
   applicantIds: [
       "35500311-30f3-4521-b1b2-123ab119a833",
       "c70a37b9-ef7c-4aaa-a241-e42856476c86",
@@ -10199,9 +10207,7 @@ export const BUILTIN_BATCH_106: BatchItem = {
       "b35378a6-d1b3-4153-b89d-e32469da186f",
       "15ffe9fd-193f-4bde-81e1-4799c5b70547",
       "ab153178-e3f4-45b4-a844-cba4c92d1fef",
-      "942a425b-3dab-45b9-a4d4-ca711d9ff2e3",
-      "826457b7-f570-4d80-8ad0-9cc32785e2fc",
-      "f4ddecce-61ec-4075-8e88-1d418ee9ddf3"
+      "942a425b-3dab-45b9-a4d4-ca711d9ff2e3"
   ],
   safNumbers: [
       "SAF1481385",
@@ -10225,9 +10231,7 @@ export const BUILTIN_BATCH_106: BatchItem = {
       "SAF1481619",
       "SAF1481613",
       "SAF1481579",
-      "SAF1481800",
-      "SAF1481791",
-      "SAF1481722"
+      "SAF1481800"
   ],
   referenceNumbers: [
       "KSAW 2440",
@@ -10251,9 +10255,7 @@ export const BUILTIN_BATCH_106: BatchItem = {
       "KSAW 2571",
       "KSAW 2577",
       "KSAW 2603",
-      "KSAW 2632",
-      "KSAW 2636",
-      "KSAW 2678"
+      "KSAW 2632"
   ],
   aadhaarNumbers: [
       "690421547487",
@@ -10277,9 +10279,7 @@ export const BUILTIN_BATCH_106: BatchItem = {
       "496605927468",
       "860218026584",
       "230130881279",
-      "732831950871",
-      "218253490290",
-      "978119536551"
+      "732831950871"
   ]
 };
 
@@ -14698,7 +14698,7 @@ export const DEFAULT_BATCHES: readonly string[] = sortBatchNames([
 ]);
 
 const INITIAL_MANIFEST: BatchesManifest = {
-  version: 12,
+  version: 13,
   lastUpdated: new Date().toISOString(),
   batches: BUILTIN_BATCHES,
   applicantBatchMap: STATIC_MAPS.applicantBatchMap,
@@ -14732,7 +14732,7 @@ export function useBatches() {
   const queryClient = useQueryClient();
 
   const { data: manifest } = useQuery<BatchesManifest>({
-    queryKey: ["ksaw-batches-manifest-v12"],
+    queryKey: ["ksaw-batches-manifest-v13"],
     queryFn: fetchBatchesManifest,
     staleTime: 1000 * 60 * 10,
     initialData: INITIAL_MANIFEST,
@@ -14842,6 +14842,6 @@ export function useBatches() {
     getApplicantBatch,
     getBatchApplicantIds,
     allBatchApplicantIds,
-    refreshBatches: () => queryClient.invalidateQueries({ queryKey: ["ksaw-batches-manifest-v12"] }),
+    refreshBatches: () => queryClient.invalidateQueries({ queryKey: ["ksaw-batches-manifest-v13"] }),
   };
 }
