@@ -72,6 +72,7 @@ export const COLLEGES = [
   "Govt First grade womens college putturu, Dakshin Kannada",
   "Genius Computer Institute, Maruti Galli Belgaum-590001",
   "Kalpavruksh PU College Kakati, Maragayi Galli Kakati - 591113",
+  "AQSA SKILL TRAINING INSTITUTE YADGIR",
 ];
 
 export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
@@ -1057,6 +1058,7 @@ export function normalizeCollegeName(rawName?: string | null): string {
   ) {
     return "Kukke Sri Subramanya College, Subramanya, Kadaba DK";
   }
+  if (upper.includes("AQSA")) return "AQSA SKILL TRAINING INSTITUTE YADGIR";
   if (upper.includes("VIZUTECH")) return "Vizutech Solutions Pvt Ltd.";
   if (upper.includes("POLYTECHNIC") && (upper.includes("RAMNAGAR") || upper.includes("RAMANAGAR"))) return "Government Polytechnic for Women Ramanagar";
   if ((upper.includes("SCIENCE") || upper.includes("SCI")) && upper.includes("HASSAN")) return "Government Science College (Autonomous) - Hassan";
