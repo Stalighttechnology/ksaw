@@ -4,9 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { GlobalMaintenanceScreen } from "@/components/GlobalMaintenanceScreen";
+import { useGlobalMaintenance } from "@/lib/useGlobalMaintenance";
 import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -121,13 +124,32 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function GlobalMaintenanceGate({ children }: { children: ReactNode }) {
+  const { isGlobalMaintenance, isResolved } = useGlobalMaintenance();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isControlRoute = pathname === "/server-maintenance-8660144040" || pathname === "/server-maintenance-8660144040/";
+
+  if (!isControlRoute) {
+    if (isGlobalMaintenance) {
+      return <GlobalMaintenanceScreen />;
+    }
+    if (!isResolved) {
+      return <div className="min-h-screen bg-white" />;
+    }
+  }
+
+  return <>{children}</>;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <GlobalMaintenanceGate>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </GlobalMaintenanceGate>
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

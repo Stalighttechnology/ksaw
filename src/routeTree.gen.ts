@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ServerMaintenance8660144040RouteImport } from './routes/server-maintenance-8660144040'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AssessmentIndexRouteImport } from './routes/assessment/index'
 import { Route as AuthenticatedAssessmentAdminRouteImport } from './routes/_authenticated/assessment.admin'
@@ -30,6 +31,12 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServerMaintenance8660144040Route =
+  ServerMaintenance8660144040RouteImport.update({
+    id: '/server-maintenance-8660144040',
+    path: '/server-maintenance-8660144040',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -50,6 +57,7 @@ const AuthenticatedAssessmentAdminRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/server-maintenance-8660144040': typeof ServerMaintenance8660144040Route
   '/admin': typeof AuthenticatedAdminRoute
   '/assessment/': typeof AssessmentIndexRoute
   '/assessment/admin': typeof AuthenticatedAssessmentAdminRoute
@@ -57,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/server-maintenance-8660144040': typeof ServerMaintenance8660144040Route
   '/admin': typeof AuthenticatedAdminRoute
   '/assessment': typeof AssessmentIndexRoute
   '/assessment/admin': typeof AuthenticatedAssessmentAdminRoute
@@ -66,20 +75,34 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/server-maintenance-8660144040': typeof ServerMaintenance8660144040Route
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/assessment/': typeof AssessmentIndexRoute
   '/_authenticated/assessment/admin': typeof AuthenticatedAssessmentAdminRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/admin' | '/assessment/' | '/assessment/admin'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/server-maintenance-8660144040'
+    | '/admin'
+    | '/assessment/'
+    | '/assessment/admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/admin' | '/assessment' | '/assessment/admin'
+  to:
+    | '/'
+    | '/auth'
+    | '/server-maintenance-8660144040'
+    | '/admin'
+    | '/assessment'
+    | '/assessment/admin'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/server-maintenance-8660144040'
     | '/_authenticated/admin'
     | '/assessment/'
     | '/_authenticated/assessment/admin'
@@ -89,6 +112,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ServerMaintenance8660144040Route: typeof ServerMaintenance8660144040Route
   AssessmentIndexRoute: typeof AssessmentIndexRoute
 }
 
@@ -113,6 +137,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/server-maintenance-8660144040': {
+      id: '/server-maintenance-8660144040'
+      path: '/server-maintenance-8660144040'
+      fullPath: '/server-maintenance-8660144040'
+      preLoaderRoute: typeof ServerMaintenance8660144040RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -156,6 +187,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ServerMaintenance8660144040Route: ServerMaintenance8660144040Route,
   AssessmentIndexRoute: AssessmentIndexRoute,
 }
 export const routeTree = rootRouteImport
