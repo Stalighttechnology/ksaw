@@ -7,6 +7,7 @@ export interface AssessmentCandidate {
   candidateName: string;
   safId: string;
   collegeName: string;
+  testName?: string;
 }
 
 export type AssessmentSyncStatus = "pending" | "synced" | "failed";

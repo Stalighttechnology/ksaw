@@ -104,6 +104,7 @@ function AssessmentAdminPage() {
 
   const [search, setSearch] = useState("");
   const [collegeFilter, setCollegeFilter] = useState("all");
+  const [testFilter, setTestFilter] = useState("all");
   const [scoreBand, setScoreBand] = useState<ScoreBand>("all");
   const [reasonFilter, setReasonFilter] = useState<"all" | "manual" | "timeout">("all");
   const [sortKey, setSortKey] = useState<SortKey>("submitted_at");
@@ -298,22 +299,31 @@ function AssessmentAdminPage() {
   }, [collegeCounts]);
 
   const hasActiveFilters = Boolean(
-    search.trim() || collegeFilter !== "all" || scoreBand !== "all" || reasonFilter !== "all",
+    search.trim() || collegeFilter !== "all" || testFilter !== "all" || scoreBand !== "all" || reasonFilter !== "all",
   );
 
   const resetAllFilters = () => {
     setSearch("");
     setCollegeFilter("all");
+    setTestFilter("all");
     setScoreBand("all");
     setReasonFilter("all");
     setPage(0);
   };
+
+  const getRowTestName = (r: AssessmentRow) =>
+    Object.keys(r.answers || {}).some((k) => k.startsWith("hn"))
+      ? "Computer Hardware and Networking"
+      : "Computer Programming Assessment";
 
   const filteredAndSorted = useMemo(() => {
     const q = search.trim().toLowerCase();
 
     const filtered = rows.filter((r) => {
       if (collegeFilter !== "all" && r.college_name.trim() !== collegeFilter) {
+        return false;
+      }
+      if (testFilter !== "all" && getRowTestName(r) !== testFilter) {
         return false;
       }
       if (reasonFilter !== "all" && r.submission_reason !== reasonFilter) {
@@ -358,7 +368,7 @@ function AssessmentAdminPage() {
     });
 
     return sorted;
-  }, [rows, search, collegeFilter, scoreBand, reasonFilter, sortKey, sortOrder]);
+  }, [rows, search, collegeFilter, testFilter, scoreBand, reasonFilter, sortKey, sortOrder]);
 
   const totalCount = filteredAndSorted.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
@@ -677,6 +687,22 @@ function AssessmentAdminPage() {
                     {opt.label}
                   </option>
                 ))}
+              </select>
+            </div>
+
+            <div className="lg:col-span-3">
+              <select
+                value={testFilter}
+                onChange={(e) => {
+                  setTestFilter(e.target.value);
+                  setPage(0);
+                }}
+                aria-label="Filter by Test"
+                className="form-ctrl"
+              >
+                <option value="all">All Tests</option>
+                <option value="Computer Programming Assessment">Computer Programming Assessment</option>
+                <option value="Computer Hardware and Networking">Computer Hardware and Networking</option>
               </select>
             </div>
 

@@ -261,3 +261,267 @@ export const SAMPLE_ASSESSMENT_QUESTIONS: readonly AssessmentQuestion[] = [
     correctIndex: 0,
   },
 ];
+
+export const AVK_COLLEGE_NAME = "AVK COLLEGE HASSAN";
+
+export const DEFAULT_ASSESSMENT_TEST = "Computer Programming Assessment";
+
+export const AVK_TEST_OPTIONS = [
+  "Computer Hardware and Networking",
+  "Computer Programming Assessment",
+] as const;
+
+export const HARDWARE_NETWORKING_QUESTIONS: readonly AssessmentQuestion[] = [
+  {
+    id: "hn1",
+    number: 1,
+    section: "Computer Hardware",
+    question: "What is the full form of CPU?",
+    options: [
+      "Central Processing Unit",
+      "Computer Personal Unit",
+      "Central Program Utility",
+      "Control Processing Unit",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "hn2",
+    number: 2,
+    section: "Computer Hardware",
+    question: "Which part of the computer is known as the brain of the computer?",
+    options: ["RAM", "Hard Disk", "CPU", "Monitor"],
+    correctIndex: 2,
+  },
+  {
+    id: "hn3",
+    number: 3,
+    section: "Computer Hardware",
+    question: "What does RAM stand for?",
+    options: [
+      "Read Access Memory",
+      "Random Access Memory",
+      "Run Active Memory",
+      "Rapid Action Memory",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "hn4",
+    number: 4,
+    section: "Computer Hardware",
+    question: "Which type of memory is volatile (data is lost when power is turned off)?",
+    options: ["ROM", "Hard Disk", "RAM", "Pen Drive"],
+    correctIndex: 2,
+  },
+  {
+    id: "hn5",
+    number: 5,
+    section: "Computer Hardware",
+    question: "Which of the following is an input device?",
+    options: ["Printer", "Monitor", "Speaker", "Keyboard"],
+    correctIndex: 3,
+  },
+  {
+    id: "hn6",
+    number: 6,
+    section: "Computer Hardware",
+    question: "Which of the following is an output device?",
+    options: ["Mouse", "Scanner", "Printer", "Microphone"],
+    correctIndex: 2,
+  },
+  {
+    id: "hn7",
+    number: 7,
+    section: "Computer Hardware",
+    question: "What is the main circuit board inside a computer called?",
+    options: ["Motherboard", "Keyboard", "Sound Card", "Power Supply"],
+    correctIndex: 0,
+  },
+  {
+    id: "hn8",
+    number: 8,
+    section: "Computer Hardware",
+    question: "Which component converts AC power from the wall outlet into DC power for computer parts?",
+    options: ["CPU", "SMPS / Power Supply", "RAM", "CMOS Battery"],
+    correctIndex: 1,
+  },
+  {
+    id: "hn9",
+    number: 9,
+    section: "Computer Hardware",
+    question: "Which storage device is faster for booting an operating system?",
+    options: ["Floppy Disk", "CD-ROM", "HDD", "SSD"],
+    correctIndex: 3,
+  },
+  {
+    id: "hn10",
+    number: 10,
+    section: "Computer Hardware",
+    question: "What does BIOS stand for?",
+    options: [
+      "Basic Input Output System",
+      "Binary Input Output Service",
+      "Basic Internal Operating System",
+      "Built-In Output System",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "hn11",
+    number: 11,
+    section: "Computer Hardware",
+    question: "Which port is commonly used to connect a monitor with high-definition video and audio?",
+    options: ["PS/2", "HDMI", "RJ-45", "Audio Jack"],
+    correctIndex: 1,
+  },
+  {
+    id: "hn12",
+    number: 12,
+    section: "Computer Hardware",
+    question: "Which small battery on the motherboard keeps the system date and time running?",
+    options: ["UPS Battery", "CMOS Battery", "Laptop Battery", "AA Battery"],
+    correctIndex: 1,
+  },
+  {
+    id: "hn13",
+    number: 13,
+    section: "Computer Networking",
+    question: "What does LAN stand for?",
+    options: [
+      "Large Area Network",
+      "Local Access Network",
+      "Local Area Network",
+      "Long Area Network",
+    ],
+    correctIndex: 2,
+  },
+  {
+    id: "hn14",
+    number: 14,
+    section: "Computer Networking",
+    question: "Which device connects multiple computers within a local network (LAN)?",
+    options: ["Switch", "Printer", "Scanner", "Projector"],
+    correctIndex: 0,
+  },
+  {
+    id: "hn15",
+    number: 15,
+    section: "Computer Networking",
+    question: "Which device is used to connect a local network to the Internet?",
+    options: ["Keyboard", "Router", "Monitor", "UPS"],
+    correctIndex: 1,
+  },
+  {
+    id: "hn16",
+    number: 16,
+    section: "Computer Networking",
+    question: "What is the full form of IP in IP Address?",
+    options: [
+      "Internet Protocol",
+      "Internal Program",
+      "Input Port",
+      "Internet Process",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "hn17",
+    number: 17,
+    section: "Computer Networking",
+    question: "Which connector is commonly used at the end of an Ethernet network cable?",
+    options: ["USB", "VGA", "RJ-45", "HDMI"],
+    correctIndex: 2,
+  },
+  {
+    id: "hn18",
+    number: 18,
+    section: "Computer Networking",
+    question: "What does Wi-Fi allow devices to do?",
+    options: [
+      "Print without paper",
+      "Connect to a network wirelessly",
+      "Increase CPU speed",
+      "Cool down the computer",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "hn19",
+    number: 19,
+    section: "Computer Networking",
+    question: "What is the full form of WAN?",
+    options: [
+      "Wireless Area Network",
+      "Wide Area Network",
+      "Web Access Network",
+      "Wired Area Network",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "hn20",
+    number: 20,
+    section: "Computer Networking",
+    question: "Which command is used in Command Prompt to check if another computer or website is reachable?",
+    options: ["dir", "cls", "ping", "copy"],
+    correctIndex: 2,
+  },
+  {
+    id: "hn21",
+    number: 21,
+    section: "Computer Networking",
+    question: "What does DNS stand for?",
+    options: [
+      "Domain Name System",
+      "Data Network Service",
+      "Digital Name Server",
+      "Direct Network System",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "hn22",
+    number: 22,
+    section: "Computer Networking",
+    question: "Which protocol is used for loading web pages securely over the Internet?",
+    options: ["FTP", "HTTPS", "SMTP", "POP3"],
+    correctIndex: 1,
+  },
+  {
+    id: "hn23",
+    number: 23,
+    section: "Computer Networking",
+    question: "What is a MAC address?",
+    options: [
+      "A temporary email address",
+      "A unique hardware address assigned to a network card",
+      "A type of antivirus",
+      "A website password",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "hn24",
+    number: 24,
+    section: "Computer Networking",
+    question: "Which device provides backup power to a computer when electricity goes off?",
+    options: ["Modem", "Switch", "UPS", "Router"],
+    correctIndex: 2,
+  },
+  {
+    id: "hn25",
+    number: 25,
+    section: "Computer Networking",
+    question: "Which cable type transmits data using light signals at very high speed?",
+    options: ["Fiber Optic Cable", "Coaxial Cable", "Power Cable", "VGA Cable"],
+    correctIndex: 0,
+  },
+];
+
+export function getQuestionsForTest(testName?: string): readonly AssessmentQuestion[] {
+  if (testName === "Computer Hardware and Networking") {
+    return HARDWARE_NETWORKING_QUESTIONS;
+  }
+  return SAMPLE_ASSESSMENT_QUESTIONS;
+}

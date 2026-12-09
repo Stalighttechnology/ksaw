@@ -28,8 +28,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import {
   ASSESSMENT_DURATION_SECONDS,
+  AVK_COLLEGE_NAME,
+  AVK_TEST_OPTIONS,
+  DEFAULT_ASSESSMENT_TEST,
   MARKS_PER_QUESTION,
-  SAMPLE_ASSESSMENT_QUESTIONS,
+  getQuestionsForTest,
 } from "@/lib/assessmentQuestions";
 import {
   ASSESSMENT_STORAGE_KEY,
@@ -85,6 +88,7 @@ function AssessmentPage() {
   const [candidateName, setCandidateName] = useState("");
   const [safDigits, setSafDigits] = useState("");
   const [collegeName, setCollegeName] = useState("");
+  const [selectedTest, setSelectedTest] = useState("");
   const [collegeMenuOpen, setCollegeMenuOpen] = useState(false);
   const [checkingSaf, setCheckingSaf] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -272,6 +276,8 @@ function AssessmentPage() {
       nextErrors.collegeName = "College / Center Name is required";
     } else if (!matchedCollege) {
       nextErrors.collegeName = "Please select a College / Center Name from the available list";
+    } else if (matchedCollege === AVK_COLLEGE_NAME && !selectedTest) {
+      nextErrors.collegeName = "Please select a Test for AVK COLLEGE HASSAN";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -305,6 +311,7 @@ function AssessmentPage() {
         candidateName,
         safId: `SAF${safDigits}`,
         collegeName: matchedCollege ?? collegeName,
+        testName: matchedCollege === AVK_COLLEGE_NAME ? selectedTest : DEFAULT_ASSESSMENT_TEST,
       },
       ASSESSMENT_DURATION_SECONDS,
     );
@@ -313,20 +320,26 @@ function AssessmentPage() {
     toast.success("Assessment started. Your progress and timer are saved automatically.");
   };
 
-  const totalQuestions = SAMPLE_ASSESSMENT_QUESTIONS.length;
+  const activeTestName =
+    session?.candidate.testName ||
+    (matchedCollege === AVK_COLLEGE_NAME && selectedTest ? selectedTest : DEFAULT_ASSESSMENT_TEST);
+
+  const activeQuestions = useMemo(() => getQuestionsForTest(activeTestName), [activeTestName]);
+
+  const totalQuestions = activeQuestions.length;
   const safeIndex = session ? Math.min(Math.max(0, session.currentIndex), totalQuestions - 1) : 0;
-  const currentQuestion = SAMPLE_ASSESSMENT_QUESTIONS[safeIndex];
+  const currentQuestion = activeQuestions[safeIndex];
 
   const answeredCount = useMemo(() => {
     if (!session) return 0;
-    return SAMPLE_ASSESSMENT_QUESTIONS.filter((q) => session.answers[q.id] !== undefined).length;
-  }, [session]);
+    return activeQuestions.filter((q) => session.answers[q.id] !== undefined).length;
+  }, [session, activeQuestions]);
 
   const scoreSummary = useMemo(() => {
     if (!session) return { correct: 0, attempted: 0 };
     let correct = 0;
     let attempted = 0;
-    for (const q of SAMPLE_ASSESSMENT_QUESTIONS) {
+    for (const q of activeQuestions) {
       const chosen = session.answers[q.id];
       if (chosen !== undefined) {
         attempted += 1;
@@ -395,7 +408,7 @@ function AssessmentPage() {
               Swatantrya Amrutha Mahotsava Munnade
             </p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-wide text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)] sm:text-3xl lg:text-4xl">
-              Computer Programming Assessment
+              {activeTestName}
             </h1>
             <p className="mt-1.5 text-xs font-medium text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] sm:text-sm">
               25 Questions • 50 Marks • 1 Hour Duration • Auto-Saved Session
@@ -414,7 +427,7 @@ function AssessmentPage() {
             /* ================= STEP 1: CANDIDATE ENTRY FORM ================= */
             <div className="mx-auto max-w-3xl">
               <form onSubmit={handleStartAssessment} noValidate>
-                <Section title="Computer Programming Assessment — Candidate Login" variant="main">
+                <Section title={`${activeTestName} — Candidate Login`} variant="main">
                   <p className="mb-4 text-sm text-slate-600">
                     Enter your details accurately before starting the assessment. Once started, your
                     1-hour timer and answers are saved automatically even if you refresh or close
@@ -517,6 +530,9 @@ function AssessmentPage() {
                                     onMouseDown={(e) => {
                                       e.preventDefault();
                                       setCollegeName(college);
+                                      if (college !== AVK_COLLEGE_NAME) {
+                                        setSelectedTest("");
+                                      }
                                       setCollegeMenuOpen(false);
                                       if (errors.collegeName) {
                                         setErrors((prev) => ({ ...prev, collegeName: undefined }));
@@ -536,6 +552,34 @@ function AssessmentPage() {
                         ) : null}
                       </div>
                     </Field>
+
+                    {matchedCollege === AVK_COLLEGE_NAME ? (
+                      <Field
+                        label="Select Test"
+                        required
+                        span={12}
+                        htmlFor="assessment-test-select"
+                      >
+                        <select
+                          id="assessment-test-select"
+                          className="form-ctrl"
+                          value={selectedTest}
+                          onChange={(e) => {
+                            setSelectedTest(e.target.value);
+                            if (errors.collegeName) {
+                              setErrors((prev) => ({ ...prev, collegeName: undefined }));
+                            }
+                          }}
+                        >
+                          <option value="">-- Select Test --</option>
+                          {AVK_TEST_OPTIONS.map((testOpt) => (
+                            <option key={testOpt} value={testOpt}>
+                              {testOpt}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+                    ) : null}
                   </Row>
 
                   <div className="kk-actions pb-4">
@@ -700,7 +744,7 @@ function AssessmentPage() {
                     </div>
 
                     <div className="mt-2.5 lg:mt-4 grid grid-cols-9 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 lg:gap-2">
-                      {SAMPLE_ASSESSMENT_QUESTIONS.map((q, idx) => {
+                      {activeQuestions.map((q, idx) => {
                         const isCurrent = idx === safeIndex;
                         const isAnswered = session.answers[q.id] !== undefined;
 
@@ -760,8 +804,8 @@ function AssessmentPage() {
                 <h2 className="mt-4 text-2xl font-bold text-[#123A6B]">Assessment Submitted</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   {session.submissionReason === "timeout"
-                    ? "The 1-hour assessment timer ended and your Computer Programming Assessment responses were submitted automatically."
-                    : "Thank you. Your Computer Programming Assessment responses have been recorded."}
+                    ? `The 1-hour assessment timer ended and your ${activeTestName} responses were submitted automatically.`
+                    : `Thank you. Your ${activeTestName} responses have been recorded.`}
                 </p>
               </div>
 
@@ -863,7 +907,7 @@ function AssessmentPage() {
         <AlertDialogContent className="w-[90%] max-w-[90%] sm:max-w-lg rounded-xl p-4 sm:p-6">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-[#123A6B]">
-              Computer Programming Assessment — Instructions
+              {activeTestName} — Instructions
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-4 text-left text-sm text-slate-700">

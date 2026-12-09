@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { SAMPLE_ASSESSMENT_QUESTIONS } from "@/lib/assessmentQuestions";
+import { getQuestionsForTest } from "@/lib/assessmentQuestions";
 import {
   hasLocalCompletedSafId,
   recordCompletedSafId,
@@ -12,10 +12,6 @@ export async function checkSafAssessmentCompleted(
 ): Promise<{ alreadyCompleted: boolean; error?: string }> {
   const normalized = safId.trim().toUpperCase();
   if (!normalized) return { alreadyCompleted: false };
-
-  if (hasLocalCompletedSafId(normalized)) {
-    return { alreadyCompleted: true };
-  }
 
   try {
     const { data, error } = await supabase.rpc("check_saf_assessment_completed", {
@@ -57,13 +53,17 @@ export async function checkSafAssessmentCompleted(
 export async function submitAssessmentResultToSupabase(
   session: AssessmentSession,
 ): Promise<{ ok: true; duplicate?: boolean } | { ok: false; error: string }> {
-  const totalQuestions = SAMPLE_ASSESSMENT_QUESTIONS.length;
+  const hasHnAnswers = Object.keys(session.answers || {}).some((k) => k.startsWith("hn"));
+  const questions = getQuestionsForTest(
+    session.candidate.testName || (hasHnAnswers ? "Computer Hardware and Networking" : undefined),
+  );
+  const totalQuestions = questions.length;
   let attemptedCount = 0;
   let correctCount = 0;
 
   const detailedAnswers: Record<string, Json> = {};
 
-  for (const q of SAMPLE_ASSESSMENT_QUESTIONS) {
+  for (const q of questions) {
     const selectedIndex = session.answers[q.id];
     if (selectedIndex !== undefined) {
       attemptedCount += 1;
