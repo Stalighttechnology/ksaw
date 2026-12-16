@@ -73,6 +73,7 @@ export const COLLEGES = [
   "Genius Computer Institute, Maruti Galli Belgaum-590001",
   "Kalpavruksh PU College Kakati, Maragayi Galli Kakati - 591113",
   "AQSA SKILL TRAINING INSTITUTE YADGIR",
+  "Govt first grade College Mosale Hosahalli ( Chandregowda )",
 ];
 
 export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
@@ -1006,6 +1007,20 @@ export const COLLEGE_ALIASES: Record<string, readonly string[]> = {
     "Kalpavruksh PU College Kakati",
     "Kalpavruksh PU College",
   ],
+  "Govt first grade College Mosale Hosahalli ( Chandregowda )": [
+    "Govt first grade College Mosale Hosahalli ( Chandregowda )",
+    "Govt First Grade College Mosale Hosahalli (Chandregowda)",
+    "Govt First Grade College, Mosale Hosahalli (Chandregowda)",
+    "Govt First Grade College Mosalehosahalli (Chandregowda)",
+    "Government First Grade College Mosale Hosahalli (Chandregowda)",
+    "Government First Grade College, Mosalehosahalli (Chandregowda)",
+    "Government First Grade College Mosalehosahalli",
+    "Govt First Grade College Mosalehosahalli",
+    "Govt First Grade College Mosale Hosahalli",
+    "GFGC Mosalehosahalli",
+    "GFGC Mosale Hosahalli",
+    "GFGC Mosale Hosahalli (Chandregowda)",
+  ],
 };
 
 const normCollegeNameCache = new Map<string, string>();
@@ -1035,6 +1050,12 @@ export function normalizeCollegeName(rawName?: string | null): string {
   }
 
   const upper = trimmed.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (
+    upper.includes("CHANDREGOWDA") ||
+    (upper.includes("MOSALE") && (upper.includes("FIRSTGRADE") || upper.includes("GFGC")))
+  ) {
+    return "Govt first grade College Mosale Hosahalli ( Chandregowda )";
+  }
   if (upper.includes("MOSALEHOSAHALLI") || upper.includes("MOSALE")) {
     return "Government Engineering College, Mosalehosahalli, Hassan";
   }
