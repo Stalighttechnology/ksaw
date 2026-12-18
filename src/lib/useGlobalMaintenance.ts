@@ -135,41 +135,6 @@ export function useGlobalMaintenance() {
     refetchInterval: 5_000,
   });
 
-  useEffect(() => {
-    let channel: BroadcastChannel | null = null;
-    try {
-      if (typeof window !== "undefined" && "BroadcastChannel" in window) {
-        channel = new BroadcastChannel(SYNC_CHANNEL_NAME);
-        channel.onmessage = (event) => {
-          if (event?.data && typeof event.data.enabled === "boolean") {
-            queryClient.setQueryData(["global_maintenance_config"], event.data);
-          }
-        };
-      }
-    } catch {
-      // Ignore broadcast channel errors
-    }
-
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === LOCAL_STORAGE_KEY && e.newValue) {
-        try {
-          const parsed = JSON.parse(e.newValue);
-          if (typeof parsed?.enabled === "boolean") {
-            queryClient.setQueryData(["global_maintenance_config"], parsed);
-          }
-        } catch {
-          // Ignore parse errors
-        }
-      }
-    };
-
-    window.addEventListener("storage", handleStorage);
-    return () => {
-      if (channel) channel.close();
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, [queryClient]);
-
   const mutation = useMutation({
     mutationFn: saveGlobalMaintenanceConfig,
     onSuccess: (_data, variables) => {
