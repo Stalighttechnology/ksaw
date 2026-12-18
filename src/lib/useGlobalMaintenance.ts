@@ -65,25 +65,27 @@ export async function fetchGlobalMaintenanceConfig(): Promise<GlobalMaintenanceC
 
     const latest = files
       .filter((f) => f.name.endsWith(".json"))
-      .sort((a, b) => b.name.localeCompare(a.name))[0];
+      .sort((a, b) => {
+        const tsA = parseInt(a.name.replace(/\D/g, ""), 10) || 0;
+        const tsB = parseInt(b.name.replace(/\D/g, ""), 10) || 0;
+        return tsB - tsA;
+      })[0];
 
     if (!latest) return getLocalCachedGlobalMaintenance();
 
-    const { data: publicData } = supabase.storage
+    const { data: fileBlob, error: dlError } = await supabase.storage
       .from(STORAGE_BUCKET)
-      .getPublicUrl(`${GLOBAL_MAINTENANCE_FOLDER}/${latest.name}`);
+      .download(`${GLOBAL_MAINTENANCE_FOLDER}/${latest.name}`);
 
-    if (publicData?.publicUrl) {
-      const res = await fetch(`${publicData.publicUrl}?t=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
-        const parsed = await res.json();
-        const config: GlobalMaintenanceConfig = {
-          enabled: Boolean(parsed?.enabled),
-          updatedAt: parsed?.updatedAt,
-        };
-        setLocalCachedGlobalMaintenance(config);
-        return config;
-      }
+    if (!dlError && fileBlob) {
+      const text = await fileBlob.text();
+      const parsed = JSON.parse(text);
+      const config: GlobalMaintenanceConfig = {
+        enabled: Boolean(parsed?.enabled),
+        updatedAt: parsed?.updatedAt,
+      };
+      setLocalCachedGlobalMaintenance(config);
+      return config;
     }
 
     return getLocalCachedGlobalMaintenance();
@@ -195,7 +197,7 @@ export function useGlobalMaintenance() {
     isGlobalMaintenance: Boolean(query.data?.enabled),
     updatedAt: query.data?.updatedAt,
     isLoading: query.isLoading,
-    isResolved: query.isFetched,
+    isResolved: query.isFetchedAfterMount,
     isUpdating: mutation.isPending,
     setGlobalMaintenance,
   };
