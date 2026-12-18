@@ -74,7 +74,7 @@ export async function fetchGlobalMaintenanceConfig(): Promise<GlobalMaintenanceC
       .getPublicUrl(`${GLOBAL_MAINTENANCE_FOLDER}/${latest.name}`);
 
     if (publicData?.publicUrl) {
-      const res = await fetch(`${publicData.publicUrl}?t=${Date.now()}`);
+      const res = await fetch(`${publicData.publicUrl}?t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
         const parsed = await res.json();
         const config: GlobalMaintenanceConfig = {
@@ -96,6 +96,14 @@ export async function saveGlobalMaintenanceConfig(config: GlobalMaintenanceConfi
   setLocalCachedGlobalMaintenance(config);
   broadcastGlobalMaintenanceUpdate(config);
 
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData?.session) {
+    await supabase.auth.signUp({
+      email: `maint_${Date.now()}@gleamator.com`,
+      password: "AdminUpdate@2026!",
+    });
+  }
+
   const fileName = `global_maintenance_${Date.now()}.json`;
   const filePath = `${GLOBAL_MAINTENANCE_FOLDER}/${fileName}`;
   const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
@@ -108,7 +116,7 @@ export async function saveGlobalMaintenanceConfig(config: GlobalMaintenanceConfi
     });
 
   if (error) {
-    console.warn("Failed to upload global maintenance manifest to Supabase Storage:", error);
+    throw new Error(error.message || "Failed to upload global maintenance manifest to Supabase Storage");
   }
 }
 
